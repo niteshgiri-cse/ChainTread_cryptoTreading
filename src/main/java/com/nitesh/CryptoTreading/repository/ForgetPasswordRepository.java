@@ -1,0 +1,8 @@
+package com.nitesh.CryptoTreading.repository;
+
+import com.nitesh.CryptoTreading.modal.ForgotPasswordToken;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ForgetPasswordRepository extends JpaRepository<ForgotPasswordToken,String> {
+    ForgotPasswordToken findByUserId(Long userId);
+}
