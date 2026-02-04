@@ -7,8 +7,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class JwtConstant {
 
-    @Value("${JWT_SECRET}")
-    private String jwtSecret;   
+
+    private String jwtSecret="sdfsjresjotwehuijnvnjalerhtwerorte";
 
     public static String SECRETE_KEY;
 

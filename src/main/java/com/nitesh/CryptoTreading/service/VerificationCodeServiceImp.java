@@ -34,7 +34,6 @@ public class VerificationCodeServiceImp implements VerificationCodeService {
             return verificationCode.get();
         }
         throw new Exception("Verification code not found");
-
     }
 
     @Override

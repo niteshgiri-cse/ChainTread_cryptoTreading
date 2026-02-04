@@ -15,4 +15,7 @@ public interface WalletService {
     Wallet walletToWalletTransfer(User sender, Wallet receiverWallet, Long amount) throws Exception;
 
     Wallet payOrderPayment(Order order, User user) throws Exception;
+
+    public Wallet withdraw(Wallet wallet, Long amount) throws Exception;
+
 }

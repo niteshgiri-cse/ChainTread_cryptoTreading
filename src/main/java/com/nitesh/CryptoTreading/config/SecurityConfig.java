@@ -24,9 +24,6 @@ import java.util.List;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-        @Value("${FRONTEND_URL}")
-    private String frontendUrl;
-
     @Autowired
     private CustomUserDetailsService userDetailsService;
 
@@ -73,7 +70,7 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(List.of(
-                (frontendUrl),
+                "http://localhost:5173",
                 "http://localhost:3000"
         ));
 

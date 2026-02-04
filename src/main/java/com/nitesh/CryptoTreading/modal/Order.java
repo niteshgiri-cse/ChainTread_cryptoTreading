@@ -4,7 +4,6 @@ import com.nitesh.CryptoTreading.domain.OrderStatus;
 import com.nitesh.CryptoTreading.domain.OrderType;
 import jakarta.persistence.*;
 import lombok.Data;
-import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -20,15 +19,22 @@ public class Order {
 
     @ManyToOne
     private User user;
+
     @Column(nullable = false)
     private OrderType orderType;
+
     @Column(nullable = false)
     private BigDecimal price;
-    private LocalDateTime timestamp=LocalDateTime.now();
+
+    private LocalDateTime timestamp = LocalDateTime.now();
+
     @Column(nullable = false)
     private OrderStatus status;
+
     @OneToOne(mappedBy = "order", cascade = CascadeType.ALL)
     private OrderItem orderItem;
 
-
+    public Long getTotalPrice() {
+        return price.longValue();
+    }
 }
