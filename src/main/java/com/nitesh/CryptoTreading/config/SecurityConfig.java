@@ -26,6 +26,8 @@ import java.util.List;
 public class SecurityConfig {
     @Autowired
     private CustomUserDetailsService userDetailsService;
+    @Value("${frontend.url}")
+    private String frontendUrl;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -70,6 +72,7 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(List.of(
+                frontendUrl,
                 "http://localhost:5173",
                 "http://localhost:3000"
         ));
