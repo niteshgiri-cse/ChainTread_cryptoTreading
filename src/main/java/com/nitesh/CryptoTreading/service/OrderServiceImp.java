@@ -27,15 +27,19 @@ public class OrderServiceImp implements OrderService{
     private AssetService assetService;
     @Override
     public Order createOrder(User user, OrderItem orderItem, OrderType orderType) {
-        double price=orderItem.getCoin().getCurrentPrice()*orderItem.getQuantity();
-        Order order=new Order();
+
+        double price = orderItem.getCoin().getCurrentPrice() * orderItem.getQuantity();
+
+        Order order = new Order();
         order.setUser(user);
         order.setOrderType(orderType);
         order.setPrice(BigDecimal.valueOf(price));
         order.setTimestamp(LocalDateTime.now());
         order.setStatus(OrderStatus.PENDING);
+        order.setOrderItem(orderItem);
         return orderRepository.save(order);
     }
+
 
     @SneakyThrows
     @Override

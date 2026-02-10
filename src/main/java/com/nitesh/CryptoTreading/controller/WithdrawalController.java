@@ -25,7 +25,7 @@ public class WithdrawalController {
         User user=userService.findUserProfileByJwt(jwt);
         Wallet userWallet=walletService.getUserWallet(user);
         Withdrawal withdrawal=withdrawalService.requestWithdrawal(amount,user);
-        walletService.addBalance(userWallet,-withdrawal.getAmount());
+        walletService.deductBalance(userWallet, amount);
         return new ResponseEntity<>(withdrawal,HttpStatus.OK);
     }
 

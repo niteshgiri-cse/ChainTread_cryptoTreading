@@ -7,10 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 import java.util.Date;
 
 @Entity
@@ -18,85 +16,97 @@ import java.util.Date;
 @Table(name = "crypto_assets")
 public class Coin {
 
-        @Id
-        @JsonProperty("id")
-        private String id;
+    @Id
+    @JsonProperty("id")
+    private String id;
 
-        @JsonProperty("symbol")
-        private String symbol;
+    @JsonProperty("symbol")
+    private String symbol;
 
-        @JsonProperty("name")
-        private String name;
+    @JsonProperty("name")
+    private String name;
 
-        @JsonProperty("image")
-        private String image;
+    @JsonProperty("image")
+    private String image;
 
-        @JsonProperty("current_price")
-        private double currentPrice;
+    @JsonProperty("current_price")
+    private double currentPrice;
 
-        @JsonProperty("market_cap")
-        private Long marketCap;
+    @JsonProperty("market_cap")
+    private Long marketCap;
 
-        @JsonProperty("market_cap_rank")
-        private int  marketCapRank;
+    @JsonProperty("market_cap_rank")
+    private int marketCapRank;
 
-        @JsonProperty("fully_diluted_valuation")
-        private BigDecimal fullyDilutedValuation;
+    @JsonProperty("fully_diluted_valuation")
+    private BigDecimal fullyDilutedValuation;
 
-        @JsonProperty("total_volume")
-        private Long totalVolume;
+    @JsonProperty("total_volume")
+    private Long totalVolume;
 
-        @JsonProperty("high_24h")
-        private double high24h;
+    @JsonProperty("high_24h")
+    private double high24h;
 
-        @JsonProperty("low_24h")
-        private double low24h;
+    @JsonProperty("low_24h")
+    private double low24h;
 
-        @JsonProperty("price_change_24h")
-        private double priceChange24h;
+    @JsonProperty("price_change_24h")
+    private double priceChange24h;
 
-        @JsonProperty("price_change_percentage_24h")
-        private double priceChangePercentage24h;
+    @JsonProperty("price_change_percentage_24h")
+    private double priceChangePercentage24h;
 
-        @JsonProperty("market_cap_change_24h")
-        private BigDecimal marketCapChange24h;
+    @JsonProperty("market_cap_change_24h")
+    private BigDecimal marketCapChange24h;
 
-        @JsonProperty("market_cap_change_percentage_24h")
-        private Long marketCapChangePercentage24h;
+    @JsonProperty("market_cap_change_percentage_24h")
+    private Long marketCapChangePercentage24h;
 
-        @JsonProperty("circulating_supply")
-        private BigDecimal circulatingSupply;
+    @JsonProperty("circulating_supply")
+    private BigDecimal circulatingSupply;
 
-        @JsonProperty("total_supply")
-        private long totalSupply;
+    @JsonProperty("total_supply")
+    private long totalSupply;
 
-        @JsonProperty("max_supply")
-        private long maxSupply;
+    @JsonProperty("max_supply")
+    private long maxSupply;
 
-        @JsonProperty("ath")
-        private double ath;
+    @JsonProperty("ath")
+    private double ath;
 
-        @JsonProperty("ath_change_percentage")
-        private double athChangePercentage;
+    @JsonProperty("ath_change_percentage")
+    private double athChangePercentage;
 
-        @JsonProperty("ath_date")
-        private Date athDate;
+    @JsonProperty("ath_date")
+    private Date athDate;
 
-        @JsonProperty("atl")
-        private double atl;
+    @JsonProperty("atl")
+    private double atl;
 
-        @JsonProperty("atl_change_percentage")
-        private double atlChangePercentage;
+    @JsonProperty("atl_change_percentage")
+    private double atlChangePercentage;
 
-        @JsonProperty("atl_date")
-        private Date atlDate;
+    @JsonProperty("atl_date")
+    private Date atlDate;
 
-        @JsonProperty("roi")
-        @Column(nullable = true)
-        @JsonIgnore
-        private String  roi;
+    @JsonProperty("roi")
+    @Column(nullable = true)
+    @JsonIgnore
+    private String roi;
 
-        @JsonProperty("last_updated")
-        private Date lastUpdated;
+    @JsonProperty("last_updated")
+    private Date lastUpdated;
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Coin)) return false;
+        Coin coin = (Coin) o;
+        return id != null && id.equals(coin.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
+    }
 }

@@ -27,7 +27,7 @@ public class OrderController {
 
     @PostMapping("/pay")
     public ResponseEntity<Order> payOrderPayment(
-            @RequestHeader("Authentication") String jwt,
+            @RequestHeader("Authorization") String jwt,
                 @RequestBody CreateOrderRequest req
     ) throws Exception{
         User user=userService.findUserProfileByJwt(jwt);
@@ -38,7 +38,7 @@ public class OrderController {
     }
     @GetMapping("/{orderId}")
     public ResponseEntity<Order> getOrderById(
-            @RequestHeader("Authentication") String jwt,
+            @RequestHeader("Authorization") String jwt,
             @PathVariable Long orderId
     )throws Exception{
         if(jwt==null){
@@ -54,7 +54,7 @@ public class OrderController {
     }
     @GetMapping
     public ResponseEntity<List<Order>> getAllOrdersForUser(
-            @RequestHeader("Authentication") String jwt,
+            @RequestHeader("Authorization") String jwt,
             @RequestParam(required = false) OrderType order_type,
             @RequestParam(required = false) String asset_symbol
     ) throws  Exception{

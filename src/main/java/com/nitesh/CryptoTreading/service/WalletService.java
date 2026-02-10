@@ -16,6 +16,7 @@ public interface WalletService {
 
     Wallet payOrderPayment(Order order, User user) throws Exception;
 
-    public Wallet withdraw(Wallet wallet, Long amount) throws Exception;
+    Wallet withdraw(Wallet wallet, Long amount) throws Exception;
 
+    void deductBalance(Wallet userWallet, Long amount);
 }

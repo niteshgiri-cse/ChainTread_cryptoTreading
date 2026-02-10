@@ -50,7 +50,7 @@ public class CoinServiceImp implements CoinService {
         }
     }
     @Override
-    public String getCoinDetails(String coinId){
+    public String getCoinDetails(String coinId) {
         String url="https://api.coingecko.com/api/v3/coins/"+coinId;
         RestTemplate restTemplate=new RestTemplate();
         try{
@@ -71,14 +71,16 @@ public class CoinServiceImp implements CoinService {
             coin.setHigh24h(marketData.path("high_24h").path("usd").asDouble(0.0));
             coin.setLow24h(marketData.path("low_24h").path("usd").asDouble(0.0));
             coin.setPriceChange24h(marketData.path("price_change_24h").asDouble(0.0));
-            coin.setMarketCapChangePercentage24h((long)marketData.path("price_change_percentage_24h").asDouble(0.0));
+            coin.setPriceChangePercentage24h(marketData.path("price_change_percentage_24h").asDouble(0.0));
+            coin.setMarketCapChangePercentage24h(marketData.path("market_cap_change_percentage_24h").asLong(0L));
             coin.setTotalSupply(marketData.path("total_supply").asLong(0L));
             coinRepository.save(coin);
             return response.getBody();
         }catch(Exception e){
-            throw new RuntimeException("Failed to fetch coin list: "+e.getMessage());
+            throw new RuntimeException("Failed to fetch coin details: "+e.getMessage());
         }
     }
+
 
     @Override
     public Coin findById(String coinId) throws Exception{

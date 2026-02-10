@@ -18,7 +18,7 @@ public class Watchlist {
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "watchlist_coins",
             joinColumns = @JoinColumn(name = "watchlist_id"),

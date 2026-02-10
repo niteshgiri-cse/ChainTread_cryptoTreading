@@ -13,38 +13,48 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/watchlist")
 public class WatchlistController {
+
     @Autowired
     private WatchlistService watchlistService;
+
     @Autowired
     private UserService userService;
+
     @Autowired
     private CoinService coinService;
 
     @GetMapping("/user")
     public ResponseEntity<Watchlist> getUserWatchlist(
-            @RequestHeader("Authorization")String jwt
-    ) throws Exception{
-        User user=userService.findUserProfileByJwt(jwt);
-        Watchlist watchlist=watchlistService.findUserWatchList(user.getId());
+            @RequestHeader("Authorization") String jwt
+    ) throws Exception {
+
+        User user = userService.findUserProfileByJwt(jwt);
+        Watchlist watchlist = watchlistService.findUserWatchList(user.getId());
+
         return ResponseEntity.ok(watchlist);
     }
 
     @GetMapping("/{watchListId}")
     public ResponseEntity<Watchlist> getWatchListById(
             @PathVariable Long watchListId
-    )throws Exception{
-        Watchlist watchlist=watchlistService.findById(watchListId);
+    ) throws Exception {
+
+        Watchlist watchlist = watchlistService.findById(watchListId);
         return ResponseEntity.ok(watchlist);
     }
-    @PatchMapping("/add/coin/{coinId}")
-    public ResponseEntity<Coin> addToWatchList(
-            @RequestHeader("Authorization")String jwt,
-            @PathVariable String coinId
-    )throws Exception{
-        User user=userService.findUserProfileByJwt(jwt);
-        Coin coin=coinService.findById(coinId);
-        Coin addCoin=watchlistService.addItemToWatchlist(coin,user);
-        return ResponseEntity.ok(addCoin);
-    }
 
+    @PatchMapping("/add/coin/{coinId}")
+    public ResponseEntity<Watchlist> addToWatchList(
+            @RequestHeader("Authorization") String jwt,
+            @PathVariable String coinId
+    ) throws Exception {
+
+        User user = userService.findUserProfileByJwt(jwt);
+        Coin coin = coinService.findById(coinId);
+
+        Watchlist updatedWatchlist =
+                watchlistService.addItemToWatchlist(coin, user);
+
+        return ResponseEntity.ok(updatedWatchlist);
+    }
 }

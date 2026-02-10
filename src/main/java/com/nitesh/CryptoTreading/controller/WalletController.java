@@ -109,27 +109,36 @@ public class WalletController {
     @PutMapping("/api/wallet/deposit")
     public ResponseEntity<Wallet> addBalanceToWallet(
             @RequestHeader("Authorization") String jwt,
-            @RequestParam(name = "order_id") Long orderId,
-            @RequestParam(name = "payment_id") String paymentId
+            @RequestParam Long order_id,
+            @RequestParam String payment_id
     ) throws Exception {
+
         User user = userService.findUserProfileByJwt(jwt);
+
         Wallet wallet = walletService.getUserWallet(user);
-        PaymentOrder order = paymentService.getPaymentOrderById(orderId);
-        Boolean status = paymentService.processPaymentOrder(order, paymentId);
+
+        PaymentOrder order = paymentService.getPaymentOrderById(order_id);
+
+        Boolean status = paymentService.processPaymentOrder(order, payment_id);
 
         if (status) {
+
             wallet = walletService.addBalance(wallet, order.getAmount());
-            WalletTransaction transaction = new WalletTransaction();
-            transaction.setWallet(wallet);
-            transaction.setAmount(order.getAmount());
-            transaction.setType(WalletTransactionType.DEPOSIT);
-            transaction.setDate(LocalDate.now());
-            transaction.setPurpose("Wallet Topup");
-            transaction.setTransferId(paymentId);
-            walletTransactionRepository.save(transaction);
+
+            WalletTransaction tx = new WalletTransaction();
+            tx.setWallet(wallet);
+            tx.setAmount(order.getAmount());
+            tx.setType(WalletTransactionType.DEPOSIT);
+            tx.setDate(LocalDate.now());
+            tx.setPurpose("Wallet Topup");
+            tx.setTransferId(payment_id);
+
+            walletTransactionRepository.save(tx);
         }
+
         return new ResponseEntity<>(wallet, HttpStatus.OK);
     }
+
 
     @PutMapping("/api/wallet/withdraw")
     public ResponseEntity<Wallet> withdrawAmount(

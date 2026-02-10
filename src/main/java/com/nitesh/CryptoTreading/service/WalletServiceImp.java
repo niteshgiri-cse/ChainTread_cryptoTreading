@@ -90,4 +90,22 @@ public class WalletServiceImp implements WalletService {
             throw new IllegalArgumentException("Invalid amount");
         }
     }
+    @Override
+    public void deductBalance(Wallet wallet, Long money) {
+
+        if (money == null || money <= 0) {
+            throw new IllegalArgumentException("Invalid amount");
+        }
+
+        BigDecimal balance = wallet.getBalance() != null ? wallet.getBalance() : BigDecimal.ZERO;
+
+        if (balance.compareTo(BigDecimal.valueOf(money)) < 0) {
+            throw new IllegalArgumentException("Insufficient balance");
+        }
+
+        wallet.setBalance(balance.subtract(BigDecimal.valueOf(money)));
+
+        walletRepository.save(wallet);
+    }
+
 }
